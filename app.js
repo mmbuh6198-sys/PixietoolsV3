@@ -27,6 +27,44 @@ if(item[0]==="Hitung kata"){body.innerHTML='<label>Masukkan teks</label><textare
 else if(item[0]==="Huruf besar kecil"){body.innerHTML='<textarea id="caseText" placeholder="Masukkan teks"></textarea><button class="action" id="upper">HURUF BESAR</button><button class="action secondary" id="lower">huruf kecil</button><button class="action secondary" id="titlecase">Title Case</button><div class="output" id="caseOut">Hasil akan muncul di sini.</div>';$("#upper").onclick=()=>$("#caseOut").textContent=$("#caseText").value.toUpperCase();$("#lower").onclick=()=>$("#caseOut").textContent=$("#caseText").value.toLowerCase();$("#titlecase").onclick=()=>$("#caseOut").textContent=$("#caseText").value.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());}
 else if(item[0]==="Buat QR"||item[0]==="Gambar ke QR"){body.innerHTML='<label>Masukkan teks atau URL gambar</label><input id="qrText" placeholder="https://..."><button class="action" id="qrMake">Buat QR</button><div id="qrOut" class="output"></div><p>QR dibuat dari teks/tautan yang kamu masukkan.</p>';$("#qrMake").onclick=()=>{let v=$("#qrText").value.trim();if(!v)return toast("Isi teks atau tautan dulu.");let out=$("#qrOut");out.innerHTML="";let img=document.createElement("img");img.alt="QR Code";img.width=210;img.height=210;img.src="https://api.qrserver.com/v1/create-qr-code/?size=210x210&data="+encodeURIComponent(v);out.append(img);};}
 else if(item[0]==="SVG ke XML"){body.innerHTML='<textarea id="svgText" placeholder="Tempel kode SVG"></textarea><button class="action" id="svgConvert">Tampilkan XML</button><div id="svgOut" class="output"></div>';$("#svgConvert").onclick=()=>{let v=$("#svgText").value.trim();$("#svgOut").textContent=v.startsWith("<svg")?v:"Masukkan dokumen SVG yang valid.";};}
+else if(item[0]==="Cari lagu"){
+body.innerHTML=`
+<label>Cari lagu atau nama artis</label>
+<input id="musicQuery" placeholder="Masukkan judul lagu...">
+<button class="action" id="musicSearch">Cari lagu</button>
+<div id="musicResults"></div>
+`;
+$("#musicSearch").onclick=async()=>{
+const q=$("#musicQuery").value.trim();
+if(!q)return toast("Masukkan judul lagu.");
+const out=$("#musicResults");
+out.textContent="Mencari lagu...";
+try{
+const url="https://api.jamendo.com/v3.0/tracks/?client_id=0efd4e52&format=json&limit=10&namesearch="+encodeURIComponent(q);
+const res=await fetch(url);
+const data=await res.json();
+out.innerHTML="";
+if(!data.results?.length){
+out.textContent="Lagu tidak ditemukan.";
+return;
+}
+data.results.forEach(song=>{
+const card=document.createElement("div");
+card.className="output";
+const title=document.createElement("b");
+title.textContent=song.name+" — "+song.artist_name;
+const audio=document.createElement("audio");
+audio.controls=true;
+audio.src=song.audio;
+audio.style.width="100%";
+card.append(title,audio);
+out.append(card);
+});
+}catch(e){
+out.textContent="Gagal memuat lagu. Coba lagi.";
+}
+};
+  }
 else if(item[0]==="Profil GitHub"||item[0]==="Cari repo GitHub"||item[0]==="Cari paket npm"||item[0]==="Cari YouTube"||item[0]==="Cari addon Minecraft"||item[0]==="Cari mod Minecraft"||item[0]==="Cari anime"||item[0]==="Cari manga"||item[0]==="Cari buku"||item[0]==="Cari lagu"||item[0]==="Cari lirik"||item[0]==="Cari serial TV"||item[0]==="Cari resep"||item[0]==="Info Pokemon"){let base=item[0].includes("GitHub")?"https://github.com/search?q=":item[0].includes("npm")?"https://www.npmjs.com/search?q=":item[0].includes("YouTube")?"https://www.youtube.com/results?search_query=":item[0].includes("Pokemon")?"https://www.pokemon.com/us/pokedex/":item[0].includes("anime")?"https://myanimelist.net/anime.php?q=":item[0].includes("manga")?"https://myanimelist.net/manga.php?q=":item[0].includes("buku")?"https://books.google.com/books?q=":"https://www.google.com/search?q=";body.innerHTML=`<label>Kata kunci / username</label><input id="queryText" placeholder="Masukkan pencarian"><button class="action" id="goSearch">Cari di layanan</button>`;$("#goSearch").onclick=()=>{let v=$("#queryText").value.trim();if(v)window.open(base+encodeURIComponent(v),"_blank","noopener");};}
 else {body.innerHTML=`<p>${item[3]}</p><div class="output">Status: ${vipCatalog.includes(item)?"VIP — belum diaktifkan":"Belum terhubung ke layanan/API"}</div><p>Halaman dan kartu fitur sudah tersedia. Agar fungsi ini benar-benar berjalan, perlu integrasi API resmi atau modul pemrosesan yang sesuai.</p>`;}
 $("#back").onclick=()=>location.hash=item[1]==="VIP"?"vip":"tools";}
