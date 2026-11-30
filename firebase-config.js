@@ -1,8 +1,4 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyCa06irpUI5QSC9mkxGX60kSaL0Kw6UUxc",
   authDomain: "pixietools-975d7.firebaseapp.com",
   projectId: "pixietools-975d7",
@@ -12,8 +8,3 @@ const firebaseConfig = {
   measurementId: "G-YDL3DYMY9X"
 };
 
-const app = initializeApp(firebaseConfig);
-
-export const auth = getAuth(app);
-export const googleProvider = new GoogleAuthProvider();
-export const db = getFirestore(app);
