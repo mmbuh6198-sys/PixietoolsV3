@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100c1b"><title>PixieTools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700;800&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><button id="menuBtn" class="menu-btn">☰</button><a class="brand" href="#home"><span class="logo">P</span> PIXIE<span>TOOLS</span></a>
+<div class="top-right"><span class="online"><i></i> ONLINE</span><button id="authBtn" class="profile-btn"><span id="avatar">?</span><b id="userLabel">Masuk</b></button></div></header>
+<aside id="drawer" class="drawer"><a href="#home">⌂ Beranda</a><a href="#tools">▦ Tools</a><a href="#vip">♛ VIP</a><a href="#chat">▢ Chat</a><a href="#profile">♙ Profil</a></aside>
+<main>
+<section class="page active" id="page-home"><div class="hero"><div class="eyebrow">YOUR DIGITAL TOOLBOX</div><h1>Welcome to<br><em>PixieTools.</em></h1><p>Puluhan alat digital dalam satu tempat. Cari, pilih, dan gunakan sesuai kebutuhanmu.</p><a class="cta" href="#tools">Jelajahi tools ↗</a><div class="hero-stats"><span><b>50+</b> TOOLS</span><span><b>10</b> VIP FEATURES</span><span><b>01</b> PIXIE WORLD</span></div></div>
+<div class="home-block"><div class="section-title"><div><small>EXPLORE</small><h2>Mulai dari sini</h2></div></div><div class="quick-grid"><a href="#tools"><b>▦</b><strong>Semua Tools</strong><small>Jelajahi koleksi tools</small></a><a href="#vip"><b>♛</b><strong>VIP Zone</strong><small>Fitur eksklusif</small></a><a href="#chat"><b>▢</b><strong>Community Chat</strong><small>Ruang obrolan</small></a></div></div></section>
+<section class="page" id="page-tools"><div class="page-heading"><small>TOOL DIRECTORY</small><h1>Semua <em>Tools</em></h1><p>Pilih kategori atau cari tools yang kamu perlukan.</p></div>
+<div class="search-wrap"><span>⌕</span><input id="search" placeholder="Cari tool..." type="search"><button id="clearSearch">×</button></div>
+<div class="filters" id="filters"><button class="filter active" data-filter="Semua">Semua</button><button class="filter" data-filter="Gambar">Gambar</button><button class="filter" data-filter="Unduh">Unduh</button><button class="filter" data-filter="Pembuat">Pembuat</button><button class="filter" data-filter="Cek ID">Cek ID</button><button class="filter" data-filter="Cari">Cari</button><button class="filter" data-filter="Utilitas">Utilitas</button><button class="filter" data-filter="Editor">Editor</button></div>
+<div class="list-head"><b id="listTitle">SEMUA TOOLS</b><span id="count"></span></div><div class="tools-grid" id="toolsGrid"></div><div id="empty" class="empty hidden">Tool tidak ditemukan.</div></section>
+<section class="page" id="page-vip"><div class="page-heading"><small>PIXIE EXCLUSIVE</small><h1>VIP <em>Zone</em></h1><p>Kumpulan fitur khusus PixieTools.</p></div><div class="vip-banner"><span>♛</span><div><b>PIXIE VIP</b><p>Fitur VIP ditampilkan sesuai daftar referensi. Aktivasi member belum tersedia.</p></div></div><div class="tools-grid" id="vipGrid"></div><p class="small-note">Fitur yang membutuhkan layanan pihak ketiga akan diaktifkan setelah API dan izin pengguna tersedia.</p></section>
+<section class="page" id="page-detail"><button class="back" id="back">← Kembali</button><div class="page-heading"><small>PIXIE TOOL</small><h1 id="detailTitle">Tool</h1><p id="detailDesc"></p></div><div id="detailBody" class="detail-box"></div></section>
+<section class="page" id="page-chat"><div class="page-heading"><small>COMMUNITY</small><h1>Live <em>Chat</em></h1><p>Ruang obrolan PixieTools.</p></div><div class="detail-box"><div id="chatMessages" class="chat-messages">Login diperlukan untuk menggunakan chat.</div><form id="chatForm"><input id="chatInput" placeholder="Tulis pesan..." disabled><button disabled id="sendBtn">Kirim</button></form><small id="chatHint">Firebase perlu dikonfigurasi.</small></div></section>
+<section class="page" id="page-profile"><div class="page-heading"><small>YOUR ACCOUNT</small><h1>Profil <em>Pengguna</em></h1></div><div class="detail-box profile-box"><div class="profile-avatar" id="profileAvatar">?</div><b id="profileName">Pengunjung</b><p id="profileEmail">Belum login</p><button class="action" id="profileAuth">Masuk dengan Google</button><button class="action secondary hidden" id="logoutBtn">Keluar</button></div></section>
+</main>
+<nav class="bottom-nav"><a class="active" href="#home"><span>⌂</span>Beranda</a><a href="#tools"><span>🔧</span>Tools</a><a href="#chat"><span>▢</span>Chat</a><a href="#profile"><span>♙</span>Profil</a></nav>
+<div id="authModal" class="modal hidden"><div class="modal-card"><button id="closeModal" class="close">×</button><div class="logo big">P</div><h2>Masuk ke PixieTools</h2><p>Gunakan akun Google untuk profil dan live chat.</p><button id="googleBtn" class="google">G&nbsp; Lanjutkan dengan Google</button><small>Firebase harus dikonfigurasi terlebih dahulu.</small></div></div>
+<div id="toast" class="toast"></div>
+<script type="module" src="app.js"></script></body></html>
